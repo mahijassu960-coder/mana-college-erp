@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="cards">
+<div class="card"><h3>Total Students</h3><h1>{{ total }}</h1></div>
+<div class="card"><h3>Boys Hostel</h3><h1>{{ boys }}</h1></div>
+<div class="card"><h3>Girls Hostel</h3><h1>{{ girls }}</h1></div>
+</div>
+<h2>Branch Wise Sections</h2>
+<div class="cards">
+{% for b in branch_stats %}
+<div class="card branch">
+<h3>{{ b.branch }}</h3>
+<p>A Section: <b>{{ b.a }}</b> members</p>
+<p>B Section: <b>{{ b.b }}</b> members</p>
+<p>Total: <b>{{ b.total }}</b></p>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

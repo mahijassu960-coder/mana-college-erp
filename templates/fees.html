@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>💰 Fees</h2>
+<div class="cards">
+<div class="card"><h3>Total Fees Collected</h3><h1>Rs. {{ total }}</h1></div>
+</div>
+<table>
+<tr><th>Name</th><th>Branch</th><th>Fees</th></tr>
+{% for s in students %}
+<tr><td>{{ s.name }}</td><td>{{ s.branch }}</td><td>Rs. {{ s.fees }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

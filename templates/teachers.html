@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h2>Teachers and Staff Attendance</h2>
+<br>
+<form method="POST">
+<input type="date" name="date" required>
+{% for branch in branches %}
+<h3>{{ branch }}</h3>
+<table>
+<tr><th>Teacher</th><th>Role</th><th>Subject / Section</th><th>Salary</th><th>Present Days</th><th>Payable</th><th>P</th><th>A</th></tr>
+{% for t in staff if t.branch == branch %}
+<tr>
+<td>{{ t.name }}</td><td>{{ t.role }}</td>
+<td>{% if t.role == "Class Teacher" %}Section {{ t.subject }}{% else %}{{ t.subject }}{% endif %}</td>
+<td>{{ t.salary }}</td><td>{{ t.present }}</td><td>{{ t.payable }}</td>
+<td><input type="radio" name="staff_{{ staff.index(t) }}" value="Present" checked></td>
+<td><input type="radio" name="staff_{{ staff.index(t) }}" value="Absent"></td>
+</tr>
+{% endfor %}
+</table>
+<br>
+{% endfor %}
+<button>Save Staff Attendance</button>
+</form>
+</div>
+{% endblock %}

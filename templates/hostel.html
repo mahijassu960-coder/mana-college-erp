@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🏨 Hostel</h2>
+<div class="cards">
+<div class="card"><h3>👦 Boys Hostel</h3><h1>{{ boys|length }}</h1></div>
+<div class="card"><h3>👧 Girls Hostel</h3><h1>{{ girls|length }}</h1></div>
+</div>
+<h2>Boys Hostel Students</h2>
+<table>
+<tr><th>Name</th><th>Branch</th></tr>
+{% for s in boys %}
+<tr><td>{{ s.name }}</td><td>{{ s.branch }}</td></tr>
+{% endfor %}
+</table>
+<h2>Girls Hostel Students</h2>
+<table>
+<tr><th>Name</th><th>Branch</th></tr>
+{% for s in girls %}
+<tr><td>{{ s.name }}</td><td>{{ s.branch }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

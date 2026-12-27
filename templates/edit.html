@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h2>✏️ Edit Student</h2>
+<br>
+<form method="POST">
+<input name="name" value="{{ s.name }}" required>
+<input name="branch" value="{{ s.branch }}" required>
+<input name="section" value="{{ s.section }}" required>
+<input name="type" value="{{ s.type }}" required>
+<input name="hostel" value="{{ s.hostel }}" required>
+<input name="fees" type="number" value="{{ s.fees }}" required>
+<button>Save Changes</button>
+</form>
+</div>
+{% endblock %}

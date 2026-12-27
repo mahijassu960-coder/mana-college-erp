@@ -1,0 +1,11 @@
+college_erp/
+  app.py
+  templates/
+    base.html
+    dashboard.html
+    management.html
+    students.html
+    hostel.html
+    fees.html
+  static/
+    style.css

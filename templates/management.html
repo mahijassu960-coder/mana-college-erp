@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>👥 Management Team</h2>
+<div class="cards">
+{% for person in team %}
+<div class="card person">
+<div class="avatar">👤</div>
+<h3>{{ person.name }}</h3>
+<p><b>{{ person.role }}</b></p>
+<p>Branch: {{ person.branch }}</p>
+</div>
+{% endfor %}
+</div>
+{% endblock %}
